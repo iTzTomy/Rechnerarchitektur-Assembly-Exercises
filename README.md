@@ -15,6 +15,7 @@ Implementieren Sie eine einfache Additionsfunktion in NASM (Netwide Assembler), 
 - Verwenden Sie die angegebene C-Datei `wrapper.c`, welche die Funktion `addition` aufruft. Diese Funktion müssen Sie in NASM implementieren.
 - Beachten Sie, dass die beiden Ganzzahlen als Kommandozeilenparameter an das Programm übergeben werden und die Funktion `addition` das Ergebnis der Addition der beiden Zahlen zurückgibt.
 - Ihre Implementierung in NASM muss also die Addition der beiden in `rdi` und `rsi` übergebenen Werte durchführen und das Ergebnis in `rax` speichern.
+- Datei- und Funktionsnamen müssen eingehalten werden!
 
 ## Schritte:
 1. Implementieren Sie die `addition`-Funktion in NASM.
@@ -25,7 +26,7 @@ Implementieren Sie eine einfache Additionsfunktion in NASM (Netwide Assembler), 
 Für die Kommandozeileneingabe:
 
 ```bash
-./programm 5 7
+./addition 5 7
 ```
 
 soll das Programm die folgende Ausgabe produzieren:
@@ -70,9 +71,40 @@ Dieser Schritt erzeugt die ausführbare Datei `programm`, die sowohl die C- als 
 Das fertig erstellte Programm kann nun ausgeführt werden. Die beiden Kommandozeilenparameter werden an das Programm übergeben:
 
 ```bash
-./programm 5 7
+./addition 5 7
 ```
 Die Ausgabe sollte wie folgt aussehen:
 ```bash
 addition(5, 7) = 12
 ```
+
+## Zusatzaufgabe Triangle
+
+Erstellen sie eine neue Datei `triangle.asm` (Dateiname muss eingehalten werden). Implementieren sie hier eine weitere Funktion `triangle`, welche den Flächeninhalt eines Dreiecks bestimmt. 
+
+Flächeninhalt = a * b / 2
+
+```bash
+./triangle 5 6
+```
+Die Ausgabe sollte wie folgt aussehen:
+```bash
+triangle(5, 6) = 15
+```
+
+1. **Funktionsparameter**:
+   - Die Parameter werden wieder in `rdi`
+   - und `rsi` übergeben.
+
+2. **Rückgabewert**:
+   - Das Ergebnis wird in `rax` erwartet.
+  
+## Hinweise:
+
+- Verwenden sie diesmal den `tri_wrapper.c` Wrapper.
+- Die Kommandos zum Kompilieren müssen ebenfalls entsprechend angepasst werden.
+- Die GitLab Test werden nur ausgeführt, wenn Änderungen an der `triangle.asm` Datei gemacht wurden.
+## Extra Challange
+
+Können sie die Triangle Aufgabe ohne der `div` Instruktion implementieren? (Es sind weiterhin nur Ganzezahlen erlaubt)
+
