@@ -20,3 +20,59 @@ Implementieren Sie eine einfache Additionsfunktion in NASM (Netwide Assembler), 
 1. Implementieren Sie die `addition`-Funktion in NASM.
 2. Stellen Sie sicher, dass Ihre Funktion den oben beschriebenen Konventionen folgt.
 3. Testen Sie das Programm, indem Sie die C-Datei kompilieren und Ihren NASM-Code einbinden. Die Ausgabe sollte die korrekte Summe der beiden Kommandozeilenparameter anzeigen.
+
+## Beispiel:
+Für die Kommandozeileneingabe:
+
+```bash
+./programm 5 7
+```
+
+soll das Programm die folgende Ausgabe produzieren:
+```bash
+addition(5, 7) = 12
+```
+
+## Kompilierung und Verlinkung der NASM- und C-Dateien
+
+Um die NASM-Datei mit dem C-Wrapper zu kombinieren, gehen Sie wie folgt vor:
+
+### 1. NASM-Datei kompilieren
+
+Die NASM-Datei (`addition.asm`) muss zuerst in ein Objektfile kompiliert werden, damit sie später mit dem C-Wrapper verlinkt werden kann. Verwenden Sie dazu den `nasm`-Assembler mit der Option `-f elf64`, um das ELF64-Format für 64-Bit-Code zu erzeugen.
+
+```bash
+nasm -f elf64 -o addition.o addition.asm
+```
+
+- **`nasm`**: Der Befehl für den Netwide Assembler.
+- **`-f elf64`**: Gibt an, dass wir ein 64-Bit-ELF-Objektformat erzeugen wollen (für Linux).
+- **`-o addition.o`**: Der Name der Ausgabedatei (Objektdatei).
+- **`addition.asm`**: Der Name der Assembler-Quellcodedatei.
+
+Nach diesem Schritt erhalten Sie eine Objektdatei `addition.o`.
+
+### 2. C-Wrapper kompilieren und mit NASM-Objektdatei verlinken
+
+Jetzt muss der C-Wrapper (`wrapper.c`) mit der erzeugten NASM-Objektdatei (`addition.o`) kompiliert und verlinkt werden. Verwenden Sie dazu `gcc`:
+```bash
+gcc -o programm wrapper.c addition.o
+```
+- **`gcc`**: Der GNU C Compiler, der sowohl das Kompilieren als auch das Verlinken übernimmt.
+- **`-o programm`**: Gibt den Namen des erzeugten ausführbaren Programms an (in diesem Fall `programm`).
+- **`wrapper.c`**: Der Name der C-Quellcodedatei.
+- **`addition.o`**: Die NASM-Objektdatei, die mit dem C-Wrapper verlinkt wird.
+
+Dieser Schritt erzeugt die ausführbare Datei `programm`, die sowohl die C- als auch die NASM-Komponenten enthält.
+
+### 3. Programm ausführen
+
+Das fertig erstellte Programm kann nun ausgeführt werden. Die beiden Kommandozeilenparameter werden an das Programm übergeben:
+
+```bash
+./programm 5 7
+```
+Die Ausgabe sollte wie folgt aussehen:
+```bash
+addition(5, 7) = 12
+```
