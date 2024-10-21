@@ -49,7 +49,7 @@ test_random:
         local value_two=$2
         echo $(( (value_one + value_two)))
       }
-    - for i in {1..1}; do
+    - for i in {1..10}; do
         value_one=$((RANDOM % 100 + 1));
         value_two=$((RANDOM % 100 + 1));
         BASH_RESULT=$(bash_addition $value_one $value_two);
