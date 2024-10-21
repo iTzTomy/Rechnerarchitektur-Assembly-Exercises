@@ -1,0 +1,66 @@
+stages:
+  - build
+  - test
+
+variables:
+  NASM_SOURCE: "my-addition.asm"
+  EXECUTABLE: "addition"
+
+build:
+  stage: build
+  image: "gcc:latest"
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y nasm
+  script:
+    # Assemble
+    - nasm -f elf64 -o asm.o $NASM_SOURCE
+    # Compile
+    - gcc -c wrapper.c -o wrapper.o
+    # Link
+    - gcc wrapper.o asm.o -o addition
+
+  artifacts:
+    paths:
+      - $EXECUTABLE
+
+test_static:
+  stage: test
+  image: "gcc:latest"
+  script:
+    - echo "Running static tests"
+    - ./$EXECUTABLE 10 5 | grep -q "addition(10, 5) = 15" && echo "Test Passed for 10 + 5" || (echo "Test Failed for 10 + 5" && exit 1)
+    - ./$EXECUTABLE 0 0 | grep -q "addition(0, 0) = 0" && echo "Test Passed for 0 + 0" || (echo "Test Failed for 0 + 0" && exit 1)
+    - ./$EXECUTABLE 1 1 | grep -q "addition(1, 1) = 2" && echo "Test Passed for 1 + 1" || (echo "Test Failed for 1 + 1" && exit 1)
+    - ./$EXECUTABLE 69 420 | grep -q "addition(69, 420) = 489" && echo "Test Passed for 69 + 420" || (echo "Test Failed for 69 + 420" && exit 1)
+    - ./$EXECUTABLE 42 0 | grep -q "addition(42, 0) = 42" && echo "Test Passed for 42 + 0" || (echo "Test Failed for 42 + 0" && exit 1)
+    - echo "Finished static tests"
+  dependencies:
+    - build
+
+test_random:
+  stage: test
+  image: "gcc:latest"
+  script:
+    - echo "Running randomized tests"
+    - |
+      bash_addition() {
+        local value_one=$1
+        local value_two=$2
+        echo $(( (value_one + value_two)))
+      }
+    - for i in {1..1}; do
+        value_one=$((RANDOM % 100 + 1));
+        value_two=$((RANDOM % 100 + 1));
+        BASH_RESULT=$(bash_addition $value_one $value_two);
+        EXEC_RESULT=$("./$EXECUTABLE" $value_one $value_two | awk -F '= ' '{print $2}');
+        echo $("Testing values $value_one + $value_two - Expected $BASH_RESULT, Got $EXEC_RESULT");
+        if [ "$BASH_RESULT" -eq "$EXEC_RESULT" ]; then
+          echo "Test Passed";
+        else
+          echo "Test Failed";
+          exit 1;
+        fi;
+      done;
+  dependencies:
+    - build
