@@ -1,3 +1,41 @@
+# Syscalls
+
+### Warum Syscalls
+
+Um dem Betriebssystem mitzuteilen, dass es etwas für uns tun soll, müssen wir Systemaufrufe (System Calls) verwenden. Für diejenigen, die bereits die Vorlesung Betriebs- und Kommunikationssysteme (BKS) besucht haben, dürfte dies sehr vertraut klingen. Wir erinnern uns, dass unser Betriebssystem in 4 Schutzringe unterteilt ist:
+
+- Ring 0 – Kernel
+- Ring 1,2 – Treiber, Server etc. (in den meisten modernen Systemen veraltet)
+- Ring 3 – Benutzer- und Anwendungsebene
+
+Der Kernel (Ring 0) und die Benutzer- bzw. Anwendungsebene (Ring 3) sind die derzeit relevanten Bereiche. Wenn wir uns in Ring 3 befinden, haben wir nur eingeschränkte Rechte. Für jede privilegierte Funktion müssen wir Systemaufrufe verwenden, die als Schnittstellen zum Betriebssystem fungieren, um das OS zu bitten, die jeweilige Aufgabe für uns zu erledigen. Das mag zunächst banal klingen, aber sogar das Beenden eines Programms gehört zu diesen privilegierten Aktionen. Das ist zwar momentan für uns nicht besonders wichtig, aber falls du wissen möchtest, warum ein Programm nicht einfach eigenständig beendet werden darf, git es hier eine kurze Erklärung:
+
+<details>
+  <summary>Warum sich selbst beenden eine privilegierte Aktion ist</summary>
+
+## Auf den ersten Blick triviale Systemaufrufe
+
+  Prozessprivilegien und Systemsicherheit sind äußerst komplexe Themen, die weit über diese Vorlesung hinausgehen. Daher wird die Erklärungen hier eher kurz gehalten.
+
+- **Sicherheit**
+  - Kontrollierter Zugriff: Wenn es Prozessen erlaubt wäre, sich nach Belieben selbst zu beenden, könnten potenziell kritische Sicherheitsüberprüfungen umgangen werden.
+  - Bösartiges Verhalten: Das willkürliche Beenden könnte Prozessen ermöglichen, den Systembetrieb zu stören oder potenziell schädliches Verhalten zu verbergen.
+  
+- **Ressourcenmanagement**
+  - Das Betriebssystem ist dafür verantwortlich, die einem Prozess zugeordneten Ressourcen freizugeben. Wenn dies unsachgemäß erfolgt, können Ressourcen nicht freigegeben werden, was die Systemleistung beeinträchtigt.
+  - Das Beenden ohne das Betriebssystem kann zu Inkonsistenzen in der Ressourcenverteilung führen. Das Betriebssystem versucht immer, einen konsistenten Zustand sicherzustellen.
+  
+- **Systemstabilität**
+- **Diagnose**
+- **Fehlerbehandlung**
+  
+  Dies sind nur einige Gründe, warum ein Prozess in der Anwendungsebene sich nicht eigenständig beenden darf. Auf Kernel-Ebene könnten wir hingegen die notwendigen Schritte zum Beenden eines Programms ausführen, ohne dass das Betriebssystem eingreift. Das bedeutet jedoch auch, dass wir keine Unterstützung bei der Bereinigung, dem Ressourcenmanagement oder insbesondere bei den Sicherheitsvorkehrungen erhalten. Dies ist ein gutes Beispiel dafür, warum Prozesse auf Kernel-Ebene so gefährlich sind. Selbst kleine Fehler beim Beenden eines Programms können die gesamte Systemfunktionalität unterbrechen, was zu unserem allseits geliebten „Bluescreen of Death“ führen kann.
+  
+</details>
+<br>
+
+## Linux Syscalltable
+
 | %rax | System call | %rdi | %rsi | %rdx | %r10 | %r8 | %r9 |
 |------|-------------|------|------|------|------|-----|-----|
 | 0    | sys_read    | unsigned int fd | char *buf | size_t count | | | |
