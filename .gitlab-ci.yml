@@ -3,7 +3,7 @@ stages:
   - test
 
 variables:
-  NASM_SOURCE: "my-addition.asm"
+  NASM_SOURCE: "addition.asm"
   EXECUTABLE: "addition"
   TRIANGLE_SOURCE: "triangle.asm"
   TRI_EXECUTABLE: "triangle"

@@ -57,14 +57,14 @@ Nach diesem Schritt erhalten Sie eine Objektdatei `addition.o`.
 
 Jetzt muss der C-Wrapper (`wrapper.c`) mit der erzeugten NASM-Objektdatei (`addition.o`) kompiliert und verlinkt werden. Verwenden Sie dazu `gcc`:
 ```bash
-gcc -o programm wrapper.c addition.o
+gcc -o addition wrapper.c addition.o
 ```
 - **`gcc`**: Der GNU C Compiler, der sowohl das Kompilieren als auch das Verlinken übernimmt.
-- **`-o programm`**: Gibt den Namen des erzeugten ausführbaren Programms an (in diesem Fall `programm`).
+- **`-o addition`**: Gibt den Namen des erzeugten ausführbaren Programms an (in diesem Fall `addition`).
 - **`wrapper.c`**: Der Name der C-Quellcodedatei.
 - **`addition.o`**: Die NASM-Objektdatei, die mit dem C-Wrapper verlinkt wird.
 
-Dieser Schritt erzeugt die ausführbare Datei `programm`, die sowohl die C- als auch die NASM-Komponenten enthält.
+Dieser Schritt erzeugt die ausführbare Datei `addition`, die sowohl die C- als auch die NASM-Komponenten enthält.
 
 ### 3. Programm ausführen
 
