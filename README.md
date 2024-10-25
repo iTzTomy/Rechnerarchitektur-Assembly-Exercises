@@ -112,7 +112,12 @@ Dadurch werden Ihre Änderungen in den Branch uebung-01 Ihres geforkten Reposito
 Sobald Sie Ihre Änderungen gepusht haben, werden automatisch Tests in der GitLab CI/CD-Pipeline ausgeführt. Überprüfen Sie die Testergebnisse, um sicherzustellen, dass Ihre Lösung korrekt ist.
 
 Navigieren Sie in Ihrem geforkten Repository zu CI/CD > Pipelines.
+
+![Navigating to Pipelines](https://git.imp.fu-berlin.de/tobiak04/RA-Assembly-Exercises/-/raw/main/res/images/navigate_to_pipelines.png?ref_type=heads){width=300px}
+
 Schauen Sie sich die Ergebnisse der automatischen Tests an. Bei Fehlern können Sie die Fehlermeldungen einsehen und Ihre Lösung entsprechend anpassen.
+
+![Watch pipeline](https://git.imp.fu-berlin.de/tobiak04/RA-Assembly-Exercises/-/raw/main/res/images/view_pipelines.png?ref_type=heads){width=300px}
 
 ## Nützliche Hinweise
 
