@@ -3,27 +3,34 @@
 Willkommen zum Übungsbetrieb in Rechnerarchitektur. In diesem Repository werden Sie praktische Aufgaben zur Assembler-Programmierung lösen und grundlegende Workflows mit Git erlernen.
 
 ## Voraussetzungen zum lokalen Testen
+
 - Linux x86_64
 - git, gcc, nasm
+
+Solange eine x86_64 Architektur vorliegt, genügt auch ein virtualisierter Linux Kernel. Alternativ kann auf die Pool-Rechner und das Andorra System der Universität zurückgegriffen werden.
+
+Kleinere Aufgaben lassen sich auch in der WebIDE lösen und über die Gitlab Ci Pipelines testen.
 
 ## Anleitung
 
 Sie müssne sich eine private Kopie von diesem Repository erstellen, welches leicht up to date mit unsererem Haupt Repo (upstream) gehalten werden kann. Hierzu erstellen wir einen Fork.
 
 ### 1. Repository forken
+
 Zunächst müssen Sie das Repository forken, um eine eigene Kopie davon zu erstellen, an der Sie arbeiten können.
 
 1. Klickt oben rechts im GitLab auf den "Fork"-Button.
 2. Wählen Sie das Zielprojekt aus, in dem Ihr Fork erstellt werden soll (normalerweise Ihr eigener GitLab-Bereich).
 
 ### 2. Repository klonen
+
 Um lokal an ihrerem Repository arbeiten zu könnne, Klonen Sie das geforkte Repository auf Ihren Rechner.
 
 ```bash
 git clone <URL_Ihres_forked_Repos>
 ```
 
-Ersetzen Sie <URL_Ihres_forked_Repos> durch die URL Ihres geforkten Repositories, die Sie im GitLab finden (z.B. https://gitlab.com/username/RA-Assembly-Exercises.git).
+Ersetzen Sie <URL_Ihres_forked_Repos> durch die URL Ihres geforkten Repositories, die Sie im GitLab finden (z.B. `https://gitlab.com/username/RA-Assembly-Exercises.git`).
 Für den Fall, dass Sie bereits einen SSH-Key für Gitlab auf ihrem Rechner eingerichtet haben, benutzen sie die `Clone with SSH` Url. Ansonsten benutzen sie die `Clone wiht HTTPS` Url, welche sie regelmäßig nach ihren Login-Daten fragen wird.
 
 Das Clonen des Repositories erstellt einen Ordner mit namen des Repos im aktuellen Dateiverzeichnis.
@@ -36,17 +43,20 @@ Ihr Fork (origin) aktualisiert sich nicht automatisch, wenn wir Änderungen an d
 
 Um den Prozess für sie einfacher zu gestalten, stellen wir das `sync_fork.sh` [Bash-Script](https://git.imp.fu-berlin.de/tobiak04/RA-Assembly-Exercises/-/blob/main/sync_forks.sh?ref_type=heads) bereit, welches den Ablauf automatisiert.
 
-Lokal sollten Sie sich gerade im branch `main` befinden, wo sie die Dateien `README.md` und `sync_forks.sh` finden. Falls sie HTTPS benutzen möchten, brauchen sie keine Änderungen vornehmen. Wenn Sie SSH nutzen möchten, öffnen sie das Bash-Scipt und ersetzen die URL mit der entsprechenden SSH Url des upstream Repositories. 
+Lokal sollten Sie sich gerade im branch `main` befinden, wo sie die Dateien `README.md` und `sync_forks.sh` finden. Falls sie HTTPS benutzen möchten, brauchen sie keine Änderungen vornehmen. Wenn Sie SSH nutzen möchten, öffnen sie das Bash-Scipt und ersetzen die URL mit der entsprechenden SSH Url des upstream Repositories.
 
 #### 3.1 Ausführen des Skripts
 
-Stelle sicher, dass alle Änderungen gespeichert, commited und zum origin gepushed sind. 
+Stelle sicher, dass alle Änderungen gespeichert, commited und zum origin gepushed sind.
 
 Erkläre die `sync_forks.sh` als Ausführbare datei:
+
 ```bash
 chmod +x sync_fork.sh
 ```
+
 Führe das Skript aus:
+
 ```bash
 ./sync_fork.sh
 ```
@@ -65,6 +75,7 @@ Nachdem das Repository geklont wurde, wechseln Sie in den entsprechenden Branch,
 cd <name_des_repos>
 git checkout uebung-01
 ```
+
 Ersetzen Sie <name_des_repos> durch den Namen des Repository-Ordners, der nach dem Klonen erstellt wurde, um in den Ordner zu wechseln.
 
 ### 5. Änderungen vornehmen
@@ -75,11 +86,10 @@ Bearbeiten Sie die geforderten Dateien und implementieren Sie Ihre Lösungen. Di
 
 Fügen Sie die geänderten Dateien zur Staging-Area hinzu und führen Sie einen Commit durch.
 
-
 ```bash
 git add <filename>
 git commit -m "add NASM additions Funktion"
-``` 
+```
 
 Die Commit-Nachricht sollte eine kurze Beschreibung Ihrer Änderungen enthalten. Auch wenn es möglich ist Änderungen an mehreren Dateien gleichzeitig zu stagen und in einem Commit zusammen zu fassen, ist es generell best practice für jede Änderung an unterschiedlichen Dateien einen getrennten Commit anzulegen.
 
