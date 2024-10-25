@@ -19,7 +19,7 @@ Sie müssne sich eine private Kopie von diesem Repository erstellen, welches lei
 
 Zunächst müssen Sie das Repository forken, um eine eigene Kopie davon zu erstellen, an der Sie arbeiten können.
 
-![Forking the Repo](https://git.imp.fu-berlin.de/tobiak04/RA-Assembly-Exercises/-/blob/main/res/images/creating_a_fork.png?ref_type=heads)
+![Forking the Repo](https://git.imp.fu-berlin.de/tobiak04/RA-Assembly-Exercises/-/raw/main/res/images/creating_a_fork.png?ref_type=heads){width=300px}
 
 1. Klickt oben rechts im GitLab auf den "Fork"-Button.
 2. Wählen Sie das Zielprojekt aus, in dem Ihr Fork erstellt werden soll (normalerweise Ihr eigener GitLab-Bereich).
@@ -32,7 +32,7 @@ Um lokal an ihrerem Repository arbeiten zu könnne, Klonen Sie das geforkte Repo
 git clone <URL_Ihres_forked_Repos>
 ```
 
-![Copy Clone URL](https://git.imp.fu-berlin.de/tobiak04/RA-Assembly-Exercises/-/raw/main/res/images/cloning_the_repo.png?ref_type=heads)
+![Copy Clone URL](https://git.imp.fu-berlin.de/tobiak04/RA-Assembly-Exercises/-/raw/main/res/images/cloning_the_repo.png?ref_type=heads){width=300px}
 
 Ersetzen Sie <URL_Ihres_forked_Repos> durch die URL Ihres geforkten Repositories, die Sie im GitLab finden (z.B. `https://gitlab.com/username/RA-Assembly-Exercises.git`).
 Für den Fall, dass Sie bereits einen SSH-Key für Gitlab auf ihrem Rechner eingerichtet haben, benutzen sie die `Clone with SSH` Url. Ansonsten benutzen sie die `Clone wiht HTTPS` Url, welche sie regelmäßig nach ihren Login-Daten fragen wird.
