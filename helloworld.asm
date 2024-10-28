@@ -1,5 +1,5 @@
 section .data
-    hello db 'Hello, World!', 10 , 0   ; Die Zeichenkette "Hello, World!" endet mit Null
+    hello db 'Hello, world!', 10 , 0   ; Die Zeichenkette "Hello, World!" endet mit Null
 
 section .text
     global _start
