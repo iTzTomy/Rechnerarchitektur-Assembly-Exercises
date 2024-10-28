@@ -1,0 +1,41 @@
+stages:
+  - build
+  - test
+
+variables:
+  NASM_SOURCE: "helloworld.asm"
+  EXECUTABLE: "helloworld"
+
+build:
+  stage: build
+  image: "gcc:latest"
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y nasm
+  script:
+    # Assemble
+    - nasm -f elf64 -o asm.o $NASM_SOURCE
+    # Link
+    - ld asm.o -o helloworld
+
+  rules:
+    - changes:
+        - "helloworld.asm"
+
+  artifacts:
+    paths:
+      - $EXECUTABLE
+
+
+test:
+  stage: test
+  image: "gcc:latest"
+  script:
+    - echo "Running static tests for triangle"
+    - ./$EXECUTABLE | grep -q "Hello, world!" && echo "Test Passed, Hello" || (echo "Test Failed" && exit 1)
+    - echo "Finished static tests"
+  dependencies:
+    - build
+  rules:
+    - changes:
+        - "helloworld.asm"
