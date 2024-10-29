@@ -45,7 +45,7 @@ Nun sollten Sie eine Arbeitesverzeichnis auf ihrem lokalen Rechner und eine priv
 
 Ihr Fork (origin) aktualisiert sich nicht automatisch, wenn wir Änderungen an dem Haupt upstream Repository vornehmen. Da das Repository sich jedoch noch im Aufbau befindet, sollten sie ihren Fork (origin) und ihre lokalen Dateien regelmäßig mit dem upstream synchronisieren.
 
-Um den Prozess für sie einfacher zu gestalten, stellen wir das `sync_fork.sh` [Bash-Script](https://git.imp.fu-berlin.de/tobiak04/RA-Assembly-Exercises/-/blob/main/sync_forks.sh?ref_type=heads) bereit, welches den Ablauf automatisiert.
+Um den Prozess für sie einfacher zu gestalten, stellen wir das `sync_forks.sh` [Bash-Script](https://git.imp.fu-berlin.de/tobiak04/RA-Assembly-Exercises/-/blob/main/sync_forks.sh?ref_type=heads) bereit, welches den Ablauf automatisiert.
 
 Lokal sollten Sie sich gerade im branch `main` befinden, wo sie die Dateien `README.md` und `sync_forks.sh` finden. Falls sie HTTPS benutzen möchten, brauchen sie keine Änderungen vornehmen. Wenn Sie SSH nutzen möchten, öffnen sie das Bash-Scipt und ersetzen die URL mit der entsprechenden SSH Url des upstream Repositories.
 
@@ -56,13 +56,13 @@ Stelle sicher, dass alle Änderungen gespeichert, commited und zum origin gepush
 Erkläre die `sync_forks.sh` als Ausführbare datei:
 
 ```bash
-chmod +x sync_fork.sh
+chmod +x sync_forks.sh
 ```
 
 Führe das Skript aus:
 
 ```bash
-./sync_fork.sh
+./sync_forks.sh
 ```
 
 Wenn Sie die default Version per HTTPS nutzen, werden Sie nach ihrem GitLab Login gefragt. Alternativ kann auch die SSH URL benutzt werden.
