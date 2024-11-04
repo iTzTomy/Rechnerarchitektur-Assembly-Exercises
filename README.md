@@ -3,7 +3,7 @@
 Schreiben Sie eine Funktion 'betrag' in NASM, die eine Zahl vom C-Wrapper bekommt und den Betrag der Zahl zurückgibt.
 Verwende eine if-else-Anweisung.
 
-$ |x| = \begin{cases} x & \text{wenn } x \geq 0, \\-x & \text{wenn } x < 0. \end{cases} $
+$$ |x| = \begin{cases} x & \text{wenn } x \geq 0, \\-x & \text{wenn } x < 0. \end{cases} $$
 
 # 2. Fakultät
 
