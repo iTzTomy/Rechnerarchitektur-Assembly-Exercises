@@ -14,7 +14,8 @@ $$ n! = n(n-1)(n-2)\cdots  1 $$
 
 # 3. Collatz
 
-Implementiere die Funktion 'collatz' in NASM, welche die Collatzfolge einer vom C-Wrapper übergebenen Zahl berechnet und die Länge der Folge zurück gibt.
+Implementiere die Funktion 'collatz' in NASM, welche die Collatzfolge einer vom C-Wrapper übergebenen Zahl berechnet und **die Länge der Folge** zurück gibt.
+Als Hilfe kannst du dich an dem Pseudocode unten orientieren.
 
 $$ C(n) = \begin{cases} \frac{n}{2} & \text{wenn } n \text{ gerade ist}, \\ 3n + 1 & \text{wenn } n \text{ ungerade ist}.\end{cases} $$
 
