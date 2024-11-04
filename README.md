@@ -22,7 +22,7 @@ Verwende eine for-Schleife. (Vielleicht hilft es dir, dir zuerst zu überlegen, 
 Implementiere die Funktion 'collatz' in NASM, welche die Collatzfolge einer vom C-Wrapper übergebenen Zahl berechnet und die Länge der Folge zurück gibt.
 
 ### Pseudocode:
-´´´C
+```C
 collatz ( n ) {
     k = 0;
     while ( n > 1) {
@@ -36,5 +36,4 @@ collatz ( n ) {
     }
     return k ;
 }
-
-´´´
+```
